@@ -1,6 +1,6 @@
 /* 오른쪽 아래 채팅 버튼 + 메신저 창.
    - 채팅: 실시간 채팅방 (방 목록 / 방 만들기 / 대화 / 방장 설정)
-   - AI 비서: 준비 중
+   - AI 비서: 운영 종료 (GPU 서버를 내림)
    서버: /api/chat/* (Durable Objects WebSocket). 사용자 입력은 전부 textContent로만 그린다(XSS 방지). */
 
 const LS = {
@@ -328,8 +328,8 @@ function viewAi() {
   }
   if (ai.available === false) {
     return h("div.chat-body.chat-ai", h("div.chat-empty",
-      h("b", {}, "AI 비서는 준비 중입니다"),
-      h("p", {}, "뉴스·공시 원문을 근거로 종목 질문에 답하고, 답마다 출처를 함께 보여주는 비서를 만들고 있습니다.")));
+      h("b", {}, "AI 비서 운영을 종료했습니다"),
+      h("p", {}, "그동안 이용해 주셔서 감사합니다. 종목 공시·뉴스·시세는 각 종목 화면에서 계속 보실 수 있습니다.")));
   }
   const ta = h("textarea", { rows: 1, maxlength: 500, placeholder: "종목·공시·뉴스에 대해 물어보세요 (Enter 전송)", "aria-label": "AI 비서에게 질문" });
   const sendNow = () => { const q = ta.value; ta.value = ""; askAi(q); };

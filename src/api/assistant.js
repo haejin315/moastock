@@ -73,7 +73,7 @@ export async function onRequestGet(context) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
-  if (!configured(env)) return json({ error: "AI 비서가 아직 준비 중입니다" }, { status: 503 });
+  if (!configured(env)) return json({ error: "AI 비서 운영을 종료했습니다" }, { status: 503 });
   const hours = parseHours(env.ASSIST_HOURS);
   if (!isOpen(hours)) return json({ error: `AI 비서 운영 시간은 매일 ${hoursText(hours)}입니다` }, { status: 503 });
   const body = await request.json().catch(() => null);
